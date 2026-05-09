@@ -53,7 +53,7 @@ public class AuthService {
 
 	public LoginResponse loginUser(LoginRequest request) {
 		
-		
+		 
 		Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
 		UserDetails userDetails = (UserDetails)authentication.getPrincipal();
 		
