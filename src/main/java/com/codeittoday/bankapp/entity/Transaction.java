@@ -1,5 +1,6 @@
 package com.codeittoday.bankapp.entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
@@ -28,16 +29,18 @@ public class Transaction {
 	@Id
 	private long id;
 	
-	@JoinColumn(name ="sender_user_id")
-	@ManyToOne
-	private User sender;
+	private String transactionReference;
 	
-	@JoinColumn(name ="reciever_user_id")
+	@JoinColumn(name ="sender_account_id")
 	@ManyToOne
-	private User reciever;
-	private double amout; 
+	private Account senderAccount;
+	
+	@JoinColumn(name ="reciever_account_id")
+	@ManyToOne
+	private Account recieverAccount;
+	private BigDecimal amount; 
 	
 	@Enumerated(EnumType.STRING)
 	private TransferStatus status;
-	private LocalDateTime timestamp; 
+	private LocalDateTime createdAt; 
 }

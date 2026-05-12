@@ -1,7 +1,7 @@
 package com.codeittoday.bankapp.service;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -16,6 +16,7 @@ import com.codeittoday.bankapp.dto.RegisterRequest;
 import com.codeittoday.bankapp.dto.RegisterResponse;
 import com.codeittoday.bankapp.entity.User;
 import com.codeittoday.bankapp.exception.UserAlreadyExistsException;
+import com.codeittoday.bankapp.exception.UserNotFoundException;
 import com.codeittoday.bankapp.repository.UserRepository;
 import com.codeittoday.bankapp.security.JwtService;
 
@@ -60,6 +61,22 @@ public class AuthService {
 		String token = jwtService.generateToken(userDetails);
 		
 		return new LoginResponse(token);
+	}
+
+	public boolean isValidUser(Long userId) {
+		// TODO Auto-generated method stub
+		if(!userRepository.existsById(userId))
+		return false;
+		
+		return true;
+	}
+
+	public Optional<User> getUserById(Long id) {
+		// TODO Auto-generated method stub
+		if(!isValidUser(id))throw new UserNotFoundException("User is not valid");
+		
+		
+		return userRepository.findById(id);
 	}
 
 }

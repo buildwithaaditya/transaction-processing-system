@@ -9,7 +9,6 @@ import lombok.Setter;
 @AllArgsConstructor
 public class TransactionResponse {
 
-	private long transactionId;
 	private String status;
 	private String message;
 	

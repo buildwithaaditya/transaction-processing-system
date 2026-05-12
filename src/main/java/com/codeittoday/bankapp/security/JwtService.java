@@ -59,6 +59,8 @@ public class JwtService {
 
 		Claims claims = extractAllClaim(token);
 
-		return claims.get("roles", List.class);
+		@SuppressWarnings("unchecked")
+		List<String> list = claims.get("roles", List.class);
+		return list;
 	}
 }
